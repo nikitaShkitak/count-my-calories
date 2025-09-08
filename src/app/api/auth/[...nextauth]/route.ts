@@ -9,5 +9,6 @@ export const auth = (
 ) => {
   return getServerSession(...args, authOptions);
 };
+
 const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };
