@@ -2,10 +2,11 @@
 'use client';
 
 import React from 'react';
-import { useForm, SubmitHandler, Controller } from 'react-hook-form';
-import { Button, Flex, Heading, Text, TextField } from '@radix-ui/themes';
 import * as zod from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, SubmitHandler, Controller } from 'react-hook-form';
+import { Button, Flex, Heading } from '@radix-ui/themes';
+import Input from '@/components/Input';
 
 const RegistrationForm = zod.object({
   email: zod.email('Provide valid email'),
@@ -31,7 +32,6 @@ const SignupPage = () => {
     },
   });
 
-  console.log(errors);
   const onSubmit: SubmitHandler<FormInputType> = async (data) => {
     const { email, firstName, lastName, password } = data;
 
@@ -66,12 +66,16 @@ const SignupPage = () => {
             control={control}
             name='email'
             render={({ field }) => (
-              <Flex direction={'column'}>
-                <TextField.Root placeholder='test' size={'3'} variant='soft' color='grass' {...field} />
-                <Text color='red'>
-                  <label>{errors.email && errors.email.message}</label>
-                </Text>
-              </Flex>
+              <Input<FormInputType>
+                field={field}
+                error={errors.email}
+                textFieldRootProps={{
+                  color: 'grass',
+                  variant: 'soft',
+                  size: '3',
+                  placeholder: 'Enter your email',
+                }}
+              />
             )}
           />
 
@@ -79,12 +83,16 @@ const SignupPage = () => {
             control={control}
             name='firstName'
             render={({ field }) => (
-              <Flex direction={'column'}>
-                <TextField.Root placeholder='firstName' size={'3'} variant='soft' color='grass' {...field} />
-                <Text color='red'>
-                  <label>{errors.firstName && errors.firstName.message}</label>
-                </Text>
-              </Flex>
+              <Input<FormInputType>
+                field={field}
+                error={errors.firstName}
+                textFieldRootProps={{
+                  color: 'grass',
+                  placeholder: 'First name',
+                  size: '3',
+                  variant: 'soft',
+                }}
+              />
             )}
           />
 
@@ -92,12 +100,16 @@ const SignupPage = () => {
             control={control}
             name='lastName'
             render={({ field }) => (
-              <Flex direction={'column'}>
-                <TextField.Root placeholder='last name' size={'3'} variant='soft' color='grass' {...field} />
-                <Text color='red'>
-                  <label>{errors.lastName && errors.lastName.message}</label>
-                </Text>
-              </Flex>
+              <Input<FormInputType>
+                field={field}
+                error={errors.lastName}
+                textFieldRootProps={{
+                  color: 'grass',
+                  placeholder: 'Last name',
+                  size: '3',
+                  variant: 'soft',
+                }}
+              />
             )}
           />
 
@@ -105,12 +117,17 @@ const SignupPage = () => {
             control={control}
             name='password'
             render={({ field }) => (
-              <Flex direction={'column'}>
-                <TextField.Root placeholder='password' size={'3'} variant='soft' color='grass' {...field} />
-                <Text color='red'>
-                  <label>{errors.password && errors.password.message}</label>
-                </Text>
-              </Flex>
+              <Input<FormInputType>
+                field={field}
+                error={errors.password}
+                textFieldRootProps={{
+                  color: 'grass',
+                  placeholder: 'Password',
+                  size: '3',
+                  variant: 'soft',
+                  type: 'password',
+                }}
+              />
             )}
           />
           <Button disabled={isSubmitting} loading={isSubmitting} type='submit'>
